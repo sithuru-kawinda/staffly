@@ -1,0 +1,82 @@
+/* ==========================================================
+   Responsive behaviour
+   ========================================================== */
+@media (max-width: 1440px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1200px) {
+  .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-21, .g-12 { grid-template-columns: minmax(0, 1fr); }
+  .kpi-grid.k5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .user-btn .u-meta { display: none; }
+  .view { padding: 22px 22px 40px; }
+  .topbar { padding: 0 22px; }
+}
+
+/* Tablet & below: sidebar becomes a drawer */
+@media (max-width: 1024px) {
+  .sidebar { transform: translateX(-100%); width: var(--sidebar-w) !important; box-shadow: var(--shadow-lg); }
+  .app.nav-open .sidebar { transform: none; }
+  .app.nav-open .overlay { opacity: 1; pointer-events: auto; }
+  .main, .app.collapsed .main { margin-left: 0; }
+  .app.collapsed .logo-text, .app.collapsed .nav-item span, .app.collapsed .sb-plan { display: initial; }
+  .app.collapsed .sb-group-label { font-size: 11px; height: auto; padding: 16px 12px 6px; margin: 0; background: none; }
+  .app.collapsed .nav-item { justify-content: flex-start; padding: 9px 12px; }
+  .app.collapsed .nav-item:hover::after { display: none; }
+  .app.collapsed .sb-head { justify-content: flex-start; padding: 0 20px; }
+  .app.collapsed .sb-scroll { overflow-y: auto; }
+  .agency-chip { display: none; }
+  .tb-search { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .kpi-grid, .kpi-grid.k3, .kpi-grid.k4, .kpi-grid.k5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .g-2, .g-3, .g-4 { grid-template-columns: minmax(0, 1fr); }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .view { padding: 16px 14px 36px; }
+  .topbar { padding: 0 12px; gap: 6px; }
+  .kpi { padding: 14px; } .kpi-value { font-size: 22px; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .kv { grid-template-columns: 120px 1fr; }
+  .page-head h1 { font-size: 20px; }
+  .modal-back { padding: 0; align-items: flex-end; }
+  .modal, .modal.md, .modal.lg, .modal.xl { max-width: 100%; max-height: 94vh; border-radius: 16px 16px 0 0; }
+  .modal-head, .modal-body, .modal-foot { padding-left: 16px; padding-right: 16px; }
+  .hbar { grid-template-columns: 96px 1fr 36px; }
+  .welcome { padding: 18px; }
+  .kcol { flex-basis: 260px; }
+  .cal-cell { min-height: 60px; padding: 3px; }
+  .cal-ev { font-size: 0; padding: 0; height: 6px; border-left-width: 0; border-radius: 3px; }
+  .toast-root { left: 12px; right: 12px; bottom: 12px; }
+  .toast { max-width: none; }
+  .search-box { flex: 1 1 100%; max-width: none; }
+  .toolbar .select { flex: 1 1 calc(50% - 10px); min-width: 0; }
+  .toolbar .sp { display: none; }
+  .tb-hide-sm { display: none !important; }
+  .dd-menu { position: fixed; left: 8px; right: 8px; top: 64px; width: auto; min-width: 0; }
+  .dd-wide { width: auto; }
+
+  /* Tables → stacked cards */
+  .tbl-wrap { overflow: visible; }
+  table.tbl.cards { min-width: 0; }
+  .tbl.cards thead { display: none; }
+  .tbl.cards, .tbl.cards tbody, .tbl.cards tr, .tbl.cards td { display: block; width: 100%; }
+  .tbl.cards tr { border-bottom: 1px solid var(--border); padding: 12px 14px; }
+  .tbl.cards td { border: 0; padding: 5px 0; display: flex; justify-content: space-between; gap: 14px; text-align: right; align-items: center; }
+  .tbl.cards td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 500; text-align: left; flex-shrink: 0; }
+  .tbl.cards td.acts { justify-content: flex-end; padding-top: 8px; }
+  .tbl.cards td.acts::before { display: none; }
+  .tbl.cards td .person { text-align: left; }
+}
+@media (max-width: 420px) {
+  .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .sidebar, .topbar, .breadcrumb, .page-head, .no-print { display: none !important; }
+  .main { margin: 0 !important; }
+  .modal-back { position: static; background: none; padding: 0; }
+  .modal { box-shadow: none; border: 0; max-height: none; }
+  .modal-head, .modal-foot { display: none; }
+}
