@@ -88,8 +88,8 @@
 
   /* ================= Subscription plans ================= */
   const PLANS = [
-    { id: 'starter', name: 'Starter', price: 4999, blurb: 'For small agencies getting organised.', features: ['Up to 5 staff users', '500 candidate profiles', 'Applications pipeline & interviews', 'Document tracking', 'Email support'] },
-    { id: 'professional', name: 'Professional', price: 9999, popular: true, blurb: 'For growing agencies running many placements.', features: ['Up to 20 staff users', 'Unlimited candidate profiles', 'Job matching & reports with CSV export', 'Medical, visa & deployment tracking', 'Payments & printable receipts', 'Priority support'] },
+    { id: 'starter', name: 'Starter', price: 2999, blurb: 'For small agencies getting organised.', features: ['Up to 5 staff users', '500 candidate profiles', 'Applications pipeline & interviews', 'Document tracking', 'Email support'] },
+    { id: 'professional', name: 'Professional', price: 7999, popular: true, blurb: 'For growing agencies running many placements.', features: ['Up to 20 staff users', 'Unlimited candidate profiles', 'Job matching & reports with CSV export', 'Medical, visa & deployment tracking', 'Payments & printable receipts', 'Priority support'] },
     { id: 'custom', name: 'Custom', price: null, blurb: 'Tailored to your agency’s size and workflow.', features: ['Unlimited staff users', 'Custom roles & permissions', 'Data import & onboarding help', 'Dedicated account manager', 'Pricing agreed with you'] }
   ];
   const plansHTML = () => {
