@@ -44,6 +44,7 @@ recruitflow-crm/
 │   ├── style.css        design tokens, dark theme, app shell, sidebar, topbar
 │   ├── components.css   buttons, forms, tables, modals, tabs, kanban, calendar…
 │   ├── dashboard.css    KPI cards, charts, profile headers, pricing, receipts
+│   ├── theme.css        German Institute design language: navy sidebar, slanted accents, square corners
 │   └── responsive.css   breakpoints, mobile drawer, table → card layout, print
 └── js/
     ├── storage.js       localStorage store (CRUD, id generation, reset)

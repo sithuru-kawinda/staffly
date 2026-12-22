@@ -1,0 +1,168 @@
+/* ==========================================================
+   Theme — the German Institute CRM design language
+   Navy sidebar on a white logo strip, institute blue, a red accent used
+   sparingly, near-rectangular corners, slanted icon tiles and stripes.
+   Loaded after the component stylesheets, so it refines them.
+   ========================================================== */
+
+body { background: var(--bg); }
+h1, h2, h3, h4, h5 { letter-spacing: -.01em; }
+::selection { background: var(--primary-100); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sidebar :focus-visible { outline-color: #fff; }
+
+/* ---------- Buttons: navy, blue on hover, lifting ---------- */
+.btn {
+  border-radius: 2px; height: 40px; font-weight: 600; box-shadow: none;
+  background: var(--surface); border-color: var(--primary); color: var(--primary);
+  transition: background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease);
+}
+.btn:hover { background: var(--primary-50); border-color: var(--primary); }
+.btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger); border-color: var(--danger); opacity: .9; }
+.btn-ghost { border-color: transparent; background: transparent; color: var(--text-strong); }
+.btn-ghost:hover { background: var(--primary-50); color: var(--primary); border-color: transparent; }
+.btn-sm { height: 32px; border-radius: 2px; }
+.btn:focus-visible, .icon-btn:focus-visible, .nav-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.act-btn { border-radius: 2px; }
+.act-btn:hover { background: var(--primary-50); }
+@media (prefers-reduced-motion: reduce) { .btn-primary:hover { transform: none; } }
+
+/* ---------- Badges: compact rectangles ---------- */
+.badge { border-radius: 2px; padding: 2px 8px; font-weight: 600; font-size: 12px; }
+.badge::before { border-radius: 0; width: 6px; height: 6px; transform: skewX(-12deg); }
+.chip { border-radius: 2px; font-weight: 600; }
+.cc { border-radius: 2px; }
+.avatar { border-radius: 2px; clip-path: var(--slant); }
+.person .avatar, .user-btn .avatar { clip-path: var(--slant); }
+
+/* ---------- Cards ---------- */
+.card { border-radius: 4px; box-shadow: none; border-color: var(--border); }
+.card-head { padding: 16px 20px 0; }
+.card-head h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.card-head h3::before {
+  content: ""; flex: none; width: 10px; height: 16px; transform: skewX(-12deg);
+  background: linear-gradient(90deg, var(--primary) 0 60%, transparent 60% 70%, var(--accent) 70%);
+}
+.card-head .sub { padding-left: 20px; }
+.card-foot { border-radius: 0 0 4px 4px; }
+
+/* ---------- KPI: coloured top stripe + slanted icon tile ---------- */
+.kpi { padding: 16px 18px 18px; border-radius: 4px; transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--primary); }
+.kpi:hover { transform: none; border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); box-shadow: var(--shadow-md); }
+.kpi-ico { border-radius: 0; clip-path: var(--slant); width: 40px; height: 36px; }
+.kpi-value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+.kpi-delta { border-radius: 2px; }
+.kpi-blue::before, .kpi-violet::before { background: var(--primary); }
+.kpi-teal::before { background: var(--c5); }
+.kpi-green::before { background: var(--success); }
+.kpi-amber::before { background: var(--warning); }
+.kpi-red::before { background: var(--accent); }
+.kpi-gray::before { background: var(--muted); }
+
+/* ---------- Welcome banner: navy with a slanted accent panel ---------- */
+.welcome { background: var(--navy); border-radius: 4px; padding: 22px 15% 22px 28px; }
+.welcome::after {
+  right: 0; top: 0; bottom: 0; width: 12%; height: auto; border-radius: 0;
+  background: var(--primary); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); opacity: .55;
+}
+.welcome::before {
+  content: ""; position: absolute; right: 11%; top: 0; bottom: 0; width: 7px; transform: skewX(-12deg); background: var(--accent); opacity: .9;
+}
+.welcome > * { position: relative; z-index: 1; }
+.welcome h2 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.welcome p { color: rgba(255, 255, 255, .85); }
+.welcome .btn { border-radius: 2px; background: transparent; border-color: #fff; color: #fff; transform: none; }
+.welcome .btn:hover { background: rgba(255, 255, 255, .15); transform: translateY(-2px); }
+.welcome .btn.solid { background: #fff; color: var(--navy); }
+.welcome .btn.solid:hover { background: var(--primary-50); }
+
+/* ---------- Forms ---------- */
+.input, .select, .textarea { border-radius: 2px; box-shadow: none; border-color: var(--border-strong); height: 40px; }
+.textarea { height: auto; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.field.invalid .input, .field.invalid .select, .field.invalid .textarea { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.form-section > h4 .num { border-radius: 0; clip-path: var(--slant); width: 26px; background: var(--primary); color: #fff; }
+.check input { accent-color: var(--primary); }
+
+/* ---------- Tables ---------- */
+.tbl th { background: var(--bg); font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+.tbl tbody tr:hover { background: var(--bg); }
+.toolbar { background: var(--surface); }
+.pg-btn { border-radius: 2px; }
+.pg-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ---------- Tabs: a heavy underline marker, like the header ---------- */
+.tab { font-weight: 600; border-bottom-width: 3px; margin-bottom: -1px; }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab .n { border-radius: 2px; }
+.tab.active .n { background: var(--primary-50); }
+.seg { border-radius: 2px; background: var(--gray-bg); }
+.seg button { border-radius: 2px; }
+.seg button.active { box-shadow: none; border: 0; background: var(--navy); color: #fff; }
+
+/* ---------- Menus, search, modals, toasts ---------- */
+.dd-menu, .search-results { border-radius: 4px; box-shadow: var(--shadow-lg); }
+.dd-item, .sr-item { border-radius: 2px; }
+.dd-item:hover, .sr-item:hover, .sr-item.sel { background: var(--primary-50); color: var(--primary); }
+.dd-item:hover svg { color: var(--primary); }
+.dd-head { border-bottom: 0; }
+.notif .ni { border-radius: 0; clip-path: var(--slant); width: 38px; }
+.notif.unread { background: var(--primary-50); }
+.modal-back { background: rgba(8, 43, 85, .55); backdrop-filter: none; }
+.modal { border-radius: 4px; border-top: 4px solid var(--primary); }
+.modal-foot { border-radius: 0 0 4px 4px; }
+.modal-head h3 { font-size: 18px; }
+.confirm-ico { border-radius: 0; clip-path: var(--slant); width: 52px; }
+.toast { border-radius: 2px; border-left: 4px solid var(--accent); background: var(--navy); }
+.chart-tip { border-radius: 2px; background: var(--navy); }
+
+/* ---------- Misc ---------- */
+.empty .ei { border-radius: 0; clip-path: var(--slant); width: 64px; background: var(--primary-50); color: var(--primary); }
+.progress-bar, .progress-bar > i { border-radius: 2px; }
+.stepper i, .hbar .tr, .hbar .tr i { border-radius: 2px; }
+.legend i, .donut-legend i { border-radius: 0; transform: skewX(-12deg); }
+.note, .callout, .demo-banner { border-radius: 2px; }
+.callout { border-left: 3px solid currentColor; }
+.timeline .tdot { border-radius: 0; clip-path: var(--slant); width: 22px; box-shadow: none; }
+.doc-thumb, .doc-preview { border-radius: 2px; }
+.perm-cell { border-radius: 2px; }
+.match-score { border-radius: 0; clip-path: var(--slant); width: 54px; }
+.plan.current { border-color: var(--primary); box-shadow: none; }
+.plan .ribbon { border-radius: 2px; background: var(--accent); }
+.receipt { border-radius: 4px; }
+.receipt .rh { border-bottom-color: var(--primary); }
+
+/* Kanban */
+.kcol { border-radius: 4px; background: var(--gray-bg); }
+.kcol.over { border-color: var(--primary); background: var(--primary-50); }
+.kcol-head .sw { border-radius: 0; transform: skewX(-12deg); }
+.kcol-head .n { border-radius: 2px; }
+.kcard { border-radius: 2px; box-shadow: none; border-left: 3px solid var(--primary); }
+.kcard:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.kempty { border-radius: 2px; }
+
+/* Calendar */
+.cal-grid { border-radius: 4px; }
+.cal-cell .dn { border-radius: 0; clip-path: var(--slant); width: 28px; }
+.cal-cell.today .dn { background: var(--navy); }
+.cal-ev { border-radius: 2px; }
+
+/* Topbar polish */
+.topbar { box-shadow: 0 1px 0 var(--border); }
+.breadcrumb { font-size: 13px; }
+.breadcrumb .cur { font-weight: 600; }
+
+/* Sidebar polish: group labels get the slanted stripe */
+.sb-group-label { display: flex; align-items: center; gap: 8px; }
+.sb-group-label::before { content: ""; width: 3px; height: 10px; transform: skewX(-12deg); background: var(--accent); flex: none; }
+.app.collapsed .sb-group-label::before { display: none; }
+.sb-scroll { padding-top: 10px; }
+
+@media (max-width: 760px) {
+  .welcome { padding: 18px; }
+  .welcome::before, .welcome::after { display: none; }
+}

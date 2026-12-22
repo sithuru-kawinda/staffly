@@ -147,7 +147,7 @@
   RF.kpi = k => {
     const [bg, fg] = KPI_TONE[k.tone || 'blue'];
     const tag = k.href ? `a href="${k.href}"` : 'div';
-    return `<${tag} class="card kpi"><div class="kpi-top"><span class="kpi-label">${esc(k.label)}</span><span class="kpi-ico" style="background:${bg};color:${fg}">${I(k.icon || 'activity', 19)}</span></div>
+    return `<${tag} class="card kpi kpi-${k.tone || 'blue'}"><div class="kpi-top"><span class="kpi-label">${esc(k.label)}</span><span class="kpi-ico" style="background:${bg};color:${fg}">${I(k.icon || 'activity', 19)}</span></div>
       <div class="kpi-value ${k.small ? 'sm' : ''}">${k.value}</div>
       <div class="kpi-foot">${k.delta != null ? `<span class="kpi-delta ${k.delta >= 0 ? 'up' : 'down'}">${I(k.delta >= 0 ? 'up' : 'dn', 11)}${Math.abs(k.delta)}%</span> ` : ''}${esc(k.foot || '')}</div></${k.href ? 'a' : 'div'}>`;
   };
