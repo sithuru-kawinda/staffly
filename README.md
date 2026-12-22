@@ -1,6 +1,6 @@
 # Staffly — Interactive UI Prototype
 
-Multi-tenant overseas-recruitment management CRM for Sri Lankan foreign-employment agencies.
+Single-company overseas-recruitment management CRM for a Sri Lankan foreign-employment agency (no branches, no multi-agency / super-admin console).
 This is a **front-end-only prototype** (HTML5 + CSS3 + vanilla JavaScript). There is no backend, no database and no
 real authentication; everything is fictional demo data stored in your browser's `localStorage`.
 
@@ -15,7 +15,7 @@ The Inter font is loaded from Google Fonts; offline it falls back to the system 
 
 ## Demo tips
 
-- **Role switcher:** user avatar (top right) → *Demo role switcher* → Agency Admin / Super Admin.
+- **Language:** EN / සිං switch in the top bar (English ⇄ Sinhala, remembered in the browser).
 - **Dark mode:** moon icon in the top bar. **Collapse sidebar:** hamburger icon (becomes a drawer on tablet/mobile).
 - **Global search:** press `/`, type a candidate name, ID, phone, passport, employer or page.
 - **Pipeline:** *Job Applications* → drag cards between columns, use the `›` button, or open a card to change status / officer.
@@ -32,8 +32,7 @@ The Inter font is loaded from Google Fonts; offline it falls back to the system 
 | Processing | Documents (preview + verification), Medical, Visa Processing, Deployments |
 | Operations | Tasks & Follow-ups, Payments (LKR), Receipts (preview / print / download) |
 | Reports | 8 reports with date filters, charts and CSV export |
-| Administration | Staff (invite, profile), Roles & Permissions matrix, Branches, Agency Settings, Subscription |
-| Super Admin (demo) | Platform Overview, Agencies, Subscriptions, Plan Management, Platform Analytics |
+| Administration | Staff, Roles & Permissions matrix, Company Settings |
 
 ## Project structure
 

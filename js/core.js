@@ -138,11 +138,11 @@
   const find = (c, id) => Store.find(c, id);
   RF.q = {
     cand: id => find('candidates', id), emp: id => find('employers', id), vac: id => find('vacancies', id),
-    staff: id => find('staff', id), app: id => find('applications', id), branch: id => find('branches', id)
+    staff: id => find('staff', id), app: id => find('applications', id)
   };
   RF.name = {
     cand: id => (find('candidates', id) || {}).name || '—', emp: id => (find('employers', id) || {}).name || '—',
-    vac: id => (find('vacancies', id) || {}).title || '—', staff: id => (find('staff', id) || {}).name || 'Unassigned', branch: id => (find('branches', id) || {}).name || '—'
+    vac: id => (find('vacancies', id) || {}).title || '—', staff: id => (find('staff', id) || {}).name || 'Unassigned'
   };
   RF.roleName = id => (RF.ROLES.find(r => r.id === id) || {}).name || id;
   RF.currency = country => (RF.COUNTRIES.find(c => c.name === country) || {}).cur || 'USD';
@@ -153,8 +153,7 @@
   RF.candOpts = () => Store.all('candidates').map(c => ({ value: c.id, label: `${c.name} (${c.id})` }));
 
   /* ---------- Session-ish state ---------- */
-  RF.role = () => Store.get('role', 'agency');
-  RF.user = () => RF.role() === 'super' ? { id: 'SA', name: 'Platform Admin', roleLabel: 'Super Admin' } : { id: 'S-02', name: 'Dilani Fernando', roleLabel: 'Agency Admin' };
+  RF.user = () => ({ id: 'S-02', name: 'Dilani Fernando', roleLabel: 'Admin' });
   RF.log = (text, candidateId, type) => {
     Store.add('activities', { ts: new Date().toISOString(), userId: 'S-02', text, type: type || 'edit', candidateId: candidateId || '' });
   };

@@ -48,13 +48,8 @@
       ['Sanduni Rajapaksha', 'docs', 'B-01', 'Active', 'sanduni@ceylonhorizon.lk', '077 904 3321'],
       ['Chamara Gunasekara', 'finance', 'B-01', 'Active', 'chamara@ceylonhorizon.lk', '071 778 5502'],
       ['Nadeesha Herath', 'viewer', 'B-03', 'Invited', 'nadeesha@ceylonhorizon.lk', '072 450 6613']
-    ].map((s, i) => ({ id: 'S-' + pad(i + 1), name: s[0], role: s[1], branchId: s[2], status: s[3], email: s[4], phone: s[5], joined: off(-700 + i * 60), lastLogin: dt(-i, 9 + i, 12) }));
+    ].map((s, i) => ({ id: 'S-' + pad(i + 1), name: s[0], role: s[1], status: s[3], email: s[4], phone: s[5], joined: off(-700 + i * 60), lastLogin: dt(-i, 9 + i, 12) }));
 
-    const branches = [
-      { id: 'B-01', name: 'Colombo Head Office', city: 'Colombo 07', address: '48/2, Flower Road, Colombo 07', phone: '011 234 5670', managerId: 'S-03', status: 'Active' },
-      { id: 'B-02', name: 'Kurunegala Branch', city: 'Kurunegala', address: '112, Dambulla Road, Kurunegala', phone: '037 222 1840', managerId: 'S-05', status: 'Active' },
-      { id: 'B-03', name: 'Kandy Branch', city: 'Kandy', address: '23, Peradeniya Road, Kandy', phone: '081 223 4410', managerId: 'S-02', status: 'Active' }
-    ];
 
     const categories = [
       ['Housekeeping', 'Hotel, hospital and residential housekeeping staff'], ['Driver', 'Light and heavy vehicle drivers'],
@@ -229,7 +224,7 @@
       [-2, 'S-07', 'recorded a payment of LKR 60,000 from Anura Kulatunga', 'pay', 'C-1017'], [-3, 'S-03', 'created vacancy “Warehouse Operator”', 'vac', ''],
       [-5, 'S-05', 'scheduled an interview for Mohamed Rizwan', 'int', 'C-1009'], [-7, 'S-02', 'added employer “Riyadh Security Solutions”', 'emp', ''],
       [-9, 'S-06', 'rejected Photograph for Ruwan Pathirana (background)', 'doc', 'C-1003'], [-12, 'S-04', 'registered a new candidate Shanika Peiris', 'cand', 'C-1025'],
-      [-20, 'S-03', 'marked Sachini Liyanage as Ready for Deployment', 'move', 'C-1019'], [-26, 'S-01', 'upgraded the subscription to Business plan', 'sub', '']
+      [-20, 'S-03', 'marked Sachini Liyanage as Ready for Deployment', 'move', 'C-1019']
     ].map((a, i) => ({ id: 'AC-' + pad(i + 1), ts: new Date(Date.now() - [0.2, 0.9, 5, 27, 52, 74, 98, 140, 200, 340][i] * 3600e3).toISOString(), userId: a[1], text: a[2], type: a[3], candidateId: a[4] }));
 
     const notifications = [
@@ -237,29 +232,10 @@
       { id: 'n2', type: 'doc', text: '2 documents have expired and need replacement.', ts: dt(-1, 16, 20), read: false, link: '#/documents' },
       { id: 'n3', type: 'task', text: 'Task “Collect missing police clearance” is overdue.', ts: dt(-1, 9, 0), read: false, link: '#/tasks' },
       { id: 'n4', type: 'pay', text: 'Payment P-7008 (LKR 35,000) is due in 3 days.', ts: dt(-2, 12, 0), read: true, link: '#/payments' },
-      { id: 'n5', type: 'visa', text: 'Visa approved for Priyanka Kodikara (Japan).', ts: dt(-3, 14, 40), read: true, link: '#/visa' },
-      { id: 'n6', type: 'sub', text: 'Your Business plan renews in 18 days.', ts: dt(-4, 8, 0), read: true, link: '#/subscription' }
+      { id: 'n5', type: 'visa', text: 'Visa approved for Priyanka Kodikara (Japan).', ts: dt(-3, 14, 40), read: true, link: '#/visa' }
     ];
 
-    const plans = [
-      { id: 'starter', name: 'Starter', price: 4990, staff: 3, candidates: 200, storage: 5, blurb: 'For new and small agencies', features: ['Up to 3 staff users', '200 active candidates', '5 GB document storage', 'Candidate & application tracking', 'Basic reports', 'Email support'] },
-      { id: 'business', name: 'Business', price: 7990, staff: 10, candidates: 1000, storage: 20, blurb: 'For growing agencies', popular: true, features: ['Up to 10 staff users', '1,000 active candidates', '20 GB document storage', 'Interviews & job matching', 'Payments & receipts', 'Standard reports', 'Priority email support'] },
-      { id: 'professional', name: 'Professional', price: 12990, staff: 25, candidates: 5000, storage: 100, blurb: 'For established agencies', features: ['Up to 25 staff users', '5,000 active candidates', '100 GB document storage', 'Multi-branch support', 'Advanced analytics & exports', 'Roles & permissions', 'Phone & chat support'] },
-      { id: 'enterprise', name: 'Enterprise', price: null, staff: null, candidates: null, storage: null, blurb: 'For large agency groups', features: ['Unlimited staff users', 'Unlimited candidates', 'Custom storage', 'Dedicated account manager', 'Custom integrations', 'On-boarding & training', 'SLA-backed support'] }
-    ];
-    const invoices = [0, 1, 2, 3, 4, 5].map(i => ({ id: 'INV-2026-' + (1100 - i * 7), date: off(-12 - i * 30), plan: 'Business', amount: 7990, status: 'Paid', method: i % 2 ? 'Card ••4821' : 'Bank Transfer' }));
 
-    const agNames = [
-      ['Ceylon Horizon Overseas (Pvt) Ltd', 'Nimal Perera', 'Colombo', 'business', 'Active', 8, 25], ['Island Manpower Services', 'Rohan De Mel', 'Colombo', 'professional', 'Active', 19, 2140],
-      ['Golden Gate Recruiters', 'Anushka Fonseka', 'Negombo', 'business', 'Active', 9, 612], ['Lanka Pearl Placements', 'Mahesh Gunawardena', 'Galle', 'starter', 'Active', 3, 148],
-      ['Serendib Global Workforce', 'Chandana Weerakoon', 'Kandy', 'enterprise', 'Active', 54, 9320], ['Blue Ocean Employment', 'Farhana Cassim', 'Colombo', 'professional', 'Active', 22, 3410],
-      ['Kandy Hills Overseas', 'Lalith Ranasinghe', 'Kandy', 'starter', 'Trial', 2, 41], ['Galle Fort Manpower', 'Dulani Samaranayake', 'Galle', 'business', 'Suspended', 7, 390],
-      ['Rajarata Foreign Employment', 'Sampath Dissanayake', 'Anuradhapura', 'starter', 'Active', 3, 187], ['Jaffna Star Recruiters', 'Thiru Selvarajah', 'Jaffna', 'business', 'Trial', 4, 76]
-    ];
-    const agencies = agNames.map((a, i) => ({
-      id: 'AG-' + String(i + 1).padStart(3, '0'), name: a[0], owner: a[1], city: a[2], planId: a[3], status: a[4], staff: a[5], candidates: a[6],
-      joined: off(-[420, 380, 300, 260, 600, 340, 12, 200, 150, 6][i]), renewal: off(a[4] === 'Trial' ? 9 : 5 + i * 3), licence: 'SLBFE/' + (2210 + i * 31), customPrice: a[3] === 'enterprise' ? 39990 : null
-    }));
 
     const perms = {};
     const matrix = {
@@ -269,15 +245,13 @@
     RF.ROLES.forEach(r => { perms[r.id] = {}; RF.PERM_MODULES.forEach((m, i) => { perms[r.id][m] = lv[matrix[r.id][i]]; }); });
 
     return {
-      staff, branches, categories, employers, vacancies, candidates, applications: apps, interviews, documents, medicals, visas, deployments,
+      staff, categories, employers, vacancies, candidates, applications: apps, interviews, documents, medicals, visas, deployments,
       tasks, payments, activities, notes: [
         { id: 'N-001', candidateId: 'C-1001', text: 'Candidate prefers placements in Riyadh; family concerns about relocation resolved.', userId: 'S-04', ts: dt(-6, 11, 0) },
         { id: 'N-002', candidateId: 'C-1002', text: 'Heavy licence valid until 2028. Willing to travel immediately.', userId: 'S-03', ts: dt(-10, 15, 30) }
       ],
-      agencies,
-      '@notifications': notifications, '@plans': plans, '@invoices': invoices, '@perms': perms,
+      '@notifications': notifications, '@perms': perms,
       '@agency': { name: 'Ceylon Horizon Overseas (Pvt) Ltd', licence: 'SLBFE/2210', email: 'info@ceylonhorizon.lk', phone: '011 234 5670', address: '48/2, Flower Road, Colombo 07', website: 'www.ceylonhorizon.lk', currency: 'LKR', timezone: 'Asia/Colombo (UTC+5:30)', fiscalStart: 'January', receiptPrefix: 'RC-2026-', reg: 'PV 00214587' },
-      '@subscription': { planId: 'business', cycle: 'Monthly', renewal: off(18), startedOn: off(-345), storageUsed: 6.4, status: 'Active', card: 'Visa ••4821' }
     };
   };
 })();

@@ -4,7 +4,7 @@
 (function () {
   const RF = (window.RF = window.RF || {});
   const PREFIX = 'rf_v1_';
-  const SEED_VERSION = '1.0.0';
+  const SEED_VERSION = '2.0.0';
   const mem = {};
   const ls = (() => { try { localStorage.setItem('__rf', '1'); localStorage.removeItem('__rf'); return localStorage; } catch (e) { return null; } })();
 
@@ -13,7 +13,7 @@
     candidates: ['C-', 1001, 4], employers: ['E-', 1, 2], vacancies: ['V-', 101, 3], applications: ['A-', 2001, 4],
     interviews: ['I-', 501, 3], documents: ['D-', 3001, 4], medicals: ['M-', 801, 3], visas: ['VS-', 901, 3],
     deployments: ['DP-', 601, 3], tasks: ['T-', 401, 3], payments: ['P-', 7001, 4], staff: ['S-', 1, 2],
-    branches: ['B-', 1, 2], categories: ['CAT-', 1, 2], notes: ['N-', 1, 3], activities: ['AC-', 1, 3], agencies: ['AG-', 1, 3]
+    categories: ['CAT-', 1, 2], notes: ['N-', 1, 3], activities: ['AC-', 1, 3]
   };
 
   const Store = {

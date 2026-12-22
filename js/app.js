@@ -7,6 +7,6 @@
   if (Store.get('sidebar_collapsed')) document.getElementById('app').classList.add('collapsed');
   RF.renderSidebar();
   RF.renderTopbar();
-  if (!location.hash || location.hash === '#' || location.hash === '#/') location.replace('#/' + (RF.role() === 'super' ? 'sa/dashboard' : 'dashboard'));
+  if (!location.hash || location.hash === '#' || location.hash === '#/') location.replace('#/' + 'dashboard');
   else RF.render();
 })();
