@@ -166,3 +166,10 @@ h1, h2, h3, h4, h5 { letter-spacing: -.01em; }
   .welcome { padding: 18px; }
   .welcome::before, .welcome::after { display: none; }
 }
+
+/* Subscription plans: three across */
+.plans.p3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plan { border-radius: 4px; }
+.plan .pp { font-size: 30px; }
+.plan.current::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent); }
+@media (max-width: 1200px) { .plans.p3 { grid-template-columns: minmax(0, 1fr); } }
